@@ -1,9 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Breach at MegaStore — PCI Incident Hunt</title>
+  <title>Breach at MegaStore — PCI Incident Hunt v2</title>
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════
+  SISTEMA DE AUDITORIA PCI DSS v4.0.1 — REGISTRO DE INCIDENTE ATIVO
+  Classificação : CONFIDENCIAL — Uso restrito à equipe de IR
+  Req. 12.10.1  — Plano de Resposta a Incidentes
+  Acionado em   : 2025-03-15T02:47:00Z
+  Token de evidência para abertura do SAR (Security Incident Report):
+  FLAG{REQ12_INCIDENT_RESPONSE_ACTIVATED}
+  ═══════════════════════════════════════════════════════════════════
+  -->
+  <meta name="pci-audit-incident-ref"
+        content="FLAG{REQ12_INCIDENT_RESPONSE_ACTIVATED}"
+        data-req="PCI DSS v4.0.1 — Req. 12.10.1"
+        data-classification="CONFIDENTIAL-IR"
+        data-activated="2025-03-15T02:47:00Z" />
+
   <style>
     :root {
       --bg: #07111f;
@@ -20,9 +38,7 @@
       --sans: Arial, Helvetica, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -38,8 +54,7 @@
       padding: 24px;
     }
 
-    .header-content,
-    main {
+    .header-content, main {
       width: min(1100px, calc(100% - 32px));
       margin: 0 auto;
     }
@@ -53,11 +68,7 @@
       margin: 0 0 8px;
     }
 
-    h1,
-    h2,
-    h3 {
-      margin-top: 0;
-    }
+    h1, h2, h3 { margin-top: 0; }
 
     h1 {
       font-size: clamp(1.8rem, 4vw, 2.7rem);
@@ -86,14 +97,9 @@
       font-size: 0.9rem;
     }
 
-    main {
-      padding: 28px 0 48px;
-    }
+    main { padding: 28px 0 48px; }
 
-    .alert,
-    .mission-card,
-    .station,
-    .final-card {
+    .alert, .mission-card, .tools-card, .station, .final-card {
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--panel);
@@ -106,8 +112,30 @@
       background: #1d1a10;
     }
 
-    .alert strong {
-      color: var(--yellow);
+    .alert strong { color: var(--yellow); }
+
+    .tools-card {
+      border-left: 5px solid var(--cyan);
+      background: var(--panel-2);
+    }
+
+    .tools-card h2 { color: var(--cyan); font-size: 1.1rem; margin-bottom: 8px; }
+
+    .tools-card ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .tools-card li { margin: 7px 0; }
+
+    .tools-card code {
+      background: #050b12;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--cyan);
     }
 
     .mission-grid {
@@ -135,9 +163,7 @@
       position: relative;
     }
 
-    .station.unlocked {
-      opacity: 1;
-    }
+    .station.unlocked { opacity: 1; }
 
     .station.locked::after {
       content: "🔒 Estação bloqueada — capture a flag anterior para desbloquear.";
@@ -193,25 +219,16 @@
       white-space: pre-wrap;
     }
 
-    .question {
-      margin: 20px 0;
-      padding-top: 4px;
-    }
+    .question { margin: 20px 0; padding-top: 4px; }
 
-    label {
-      display: block;
-      margin: 9px 0;
-      cursor: pointer;
-    }
+    label { display: block; margin: 9px 0; cursor: pointer; }
 
-    input[type="radio"],
-    input[type="checkbox"] {
+    input[type="radio"], input[type="checkbox"] {
       accent-color: var(--cyan);
       margin-right: 8px;
     }
 
-    input[type="text"],
-    textarea {
+    input[type="text"], textarea {
       width: 100%;
       background: #06111d;
       border: 1px solid var(--border);
@@ -238,9 +255,7 @@
       transition: 0.2s ease;
     }
 
-    button:hover {
-      background: #0d4a62;
-    }
+    button:hover { background: #0d4a62; }
 
     button.secondary {
       border-color: var(--yellow);
@@ -271,21 +286,50 @@
 
     .hint {
       display: none;
-      color: #ffe8a7;
       background: #31270e;
       border: 1px solid #725b17;
       border-radius: 7px;
       margin-top: 12px;
-      padding: 12px;
+      padding: 14px;
     }
 
-    .hint.visible {
+    .hint.visible { display: block; }
+
+    .hint-section {
+      margin-bottom: 10px;
+    }
+
+    .hint-section:last-child { margin-bottom: 0; }
+
+    .hint-label {
+      color: var(--yellow);
+      font-weight: bold;
+      font-family: var(--mono);
+      font-size: 0.88rem;
       display: block;
+      margin-bottom: 4px;
     }
 
-    .completed {
-      border-color: var(--green);
+    .hint-text { color: #ffe8a7; font-size: 0.93rem; }
+
+    .inspect-label {
+      color: var(--cyan);
+      font-weight: bold;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      display: block;
+      margin-bottom: 4px;
     }
+
+    .inspect-text { color: #c9e7ff; font-size: 0.93rem; }
+
+    .hint hr {
+      border: none;
+      border-top: 1px solid #725b17;
+      margin: 10px 0;
+    }
+
+    .completed { border-color: var(--green); }
 
     .completed .station-header h2::after {
       content: " ✓";
@@ -297,9 +341,7 @@
       border-color: var(--green);
     }
 
-    .final-card.visible {
-      display: block;
-    }
+    .final-card.visible { display: block; }
 
     .control-list {
       display: grid;
@@ -317,41 +359,42 @@
       border-radius: 10px;
     }
 
-    .certificate.visible {
-      display: block;
-    }
+    .certificate.visible { display: block; }
 
-    .certificate h2 {
-      color: var(--green);
-      margin-bottom: 8px;
-    }
+    .certificate h2 { color: var(--green); margin-bottom: 8px; }
 
-    .small {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .small { color: var(--muted); font-size: 0.9rem; }
 
-    .danger {
-      color: var(--red);
+    .danger { color: var(--red); }
+
+    .pci-tag {
+      display: inline-block;
+      background: #0a2a3e;
+      border: 1px solid var(--cyan);
+      border-radius: 4px;
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
     @media (max-width: 600px) {
-      .station-header {
-        flex-direction: column;
-      }
+      .station-header { flex-direction: column; }
     }
   </style>
 </head>
 <body>
+
   <header>
     <div class="header-content">
       <p class="eyebrow">ADA Tech · Frameworks de Segurança · Simulação educacional</p>
       <h1>Breach at MegaStore</h1>
       <p class="subtitle">
-        Investigue uma exposição fictícia de dados de pagamento, capture flags,
-        entenda o fluxo de cartões e proponha controles alinhados ao PCI DSS.
+        Investigue uma exposição fictícia de dados de pagamento, capture flags baseadas em
+        conceitos reais do PCI DSS, entenda o fluxo de cartões e proponha controles.
       </p>
-
       <div class="status-bar">
         <div class="status-item">STATUS: <span class="danger">INCIDENTE ATIVO</span></div>
         <div class="status-item">PONTOS: <span id="score">0</span>/40</div>
@@ -361,24 +404,47 @@
   </header>
 
   <main>
+
     <section class="alert">
       <strong>Briefing da missão:</strong>
-      A adquirente da MegaStore alertou sobre possíveis indícios de fraude associados
-      a compras recentes. Sua equipe deve analisar evidências fictícias, identificar
-      riscos, capturar flags e propor uma resposta inicial. Nenhum dado apresentado
-      nesta atividade é real.
+      A adquirente da MegaStore alertou sobre possíveis indícios de fraude associados a compras recentes.
+      Sua equipe deve analisar evidências fictícias, identificar violações do PCI DSS, capturar flags
+      que provam o achado e propor uma resposta inicial. <strong>Nenhum dado apresentado nesta atividade é real.</strong>
     </section>
 
+    <!-- ── FERRAMENTAS DO INVESTIGADOR ── -->
+    <section class="tools-card">
+      <h2>🛠️ Ferramentas do investigador</h2>
+      <p>
+        Nem todas as evidências estão visíveis na tela. Um analista PCI também inspeciona o que está
+        por baixo da superfície — assim como um auditor QSA faria em uma avaliação real.
+      </p>
+      <ul>
+        <li>
+          <strong>DevTools</strong> — pressione <code>F12</code> ou <code>Ctrl+Shift+I</code>:
+          explore as abas <strong>Elements</strong>, <strong>Console</strong> e <strong>Application</strong>.
+        </li>
+        <li>
+          <strong>Código-fonte da página</strong> — pressione <code>Ctrl+U</code>
+          ou clique direito → "Exibir código-fonte da página".
+        </li>
+        <li>
+          Procurem por <strong>comentários HTML</strong>, <strong>atributos de dados</strong>
+          e <strong>metatags</strong> — artefatos de auditoria podem estar ocultos na estrutura do documento.
+        </li>
+      </ul>
+    </section>
+
+    <!-- ── COMO JOGAR ── -->
     <section class="mission-card">
       <h2>Como jogar</h2>
       <ol>
         <li>Trabalhem em grupo e discutam antes de responder.</li>
-        <li>Leiam a evidência de cada estação.</li>
-        <li>Respondam à pergunta e submetam a flag correta.</li>
-        <li>Uma estação é desbloqueada somente após a anterior ser concluída.</li>
-        <li>Ao final, priorizem controles e evidências de PCI DSS.</li>
+        <li>Leiam a evidência de cada estação e identifiquem a violação do PCI DSS.</li>
+        <li>Respondam à pergunta de múltipla escolha.</li>
+        <li>Encontrem a flag escondida no navegador (usando as ferramentas acima) e submetam.</li>
+        <li>Uma estação só é desbloqueada após a anterior ser concluída.</li>
       </ol>
-
       <div class="mission-grid">
         <article class="role-card">
           <h3>🔍 Investigador/a</h3>
@@ -390,7 +456,7 @@
         </article>
         <article class="role-card">
           <h3>🛡️ Analista PCI</h3>
-          <p>Conecta risco, controle e evidência que provaria sua aplicação.</p>
+          <p>Identifica qual Requisito do PCI DSS foi violado e qual evidência provaria.</p>
         </article>
         <article class="role-card">
           <h3>📣 Porta-voz</h3>
@@ -399,18 +465,22 @@
       </div>
     </section>
 
+    <!-- ══════════════════════════════════════════════
+         ESTAÇÃO 01 — Checkout comprometido
+         Flag escondida: comentário HTML no código-fonte
+         ══════════════════════════════════════════════ -->
     <section class="station unlocked" id="station1">
       <div class="station-header">
         <div>
           <p class="station-number">Estação 01</p>
-          <h2>Checkout comprometido</h2>
+          <h2>Checkout comprometido <span class="pci-tag">Req. 6.4.3</span></h2>
         </div>
         <span class="points">10 pontos</span>
       </div>
 
       <p>
-        O time encontrou um script externo carregado na página de pagamento.
-        Analise o artefato e descubra em qual ponto os dados podem ter sido expostos.
+        O time encontrou um script externo carregado na página de pagamento da MegaStore.
+        Analise o artefato e descubra em qual ponto os dados do titular podem ter sido capturados.
       </p>
 
       <div class="evidence">
@@ -426,8 +496,17 @@
 &lt;script src="https://analytics-live.exemplo/sdk.js"&gt;&lt;/script&gt;</pre>
       </div>
 
+      <!--
+        [PCI-AUDIT] Artefato coletado durante análise forense do checkout
+        Arquivo      : https://analytics-live.exemplo/sdk.js
+        Status       : Script NÃO autorizado — ausente do inventário
+        Violação     : PCI DSS v4.0.1, Req. 6.4.3 — scripts de páginas de pagamento
+                       devem ser inventariados, autorizados e com integridade verificada
+        Token de evidência: FLAG{REQ6_PAYMENT_PAGE_SCRIPTS}
+      -->
+
       <div class="evidence">
-        <pre>// Trecho de sdk.js
+        <pre>// Trecho de sdk.js — capturado pelo time forense
 document.getElementById("payment-form").addEventListener("submit", () => {
   const checkoutData = {
     payment: document.getElementById("payment-number").value,
@@ -443,14 +522,17 @@ document.getElementById("payment-form").addEventListener("submit", () => {
       </div>
 
       <div class="question">
-        <strong>Onde ocorreu a possível captura dos dados?</strong>
+        <strong>Onde ocorreu a possível captura dos dados do titular?</strong>
         <label><input type="radio" name="s1" value="a"> No banco emissor, após a autorização.</label>
         <label><input type="radio" name="s1" value="b"> No checkout da MegaStore, antes do envio legítimo ao gateway.</label>
         <label><input type="radio" name="s1" value="c"> Na bandeira, durante o roteamento.</label>
       </div>
 
       <div class="question">
-        <label for="flag1"><strong>Capture a flag da estação:</strong></label>
+        <label for="flag1">
+          <strong>Capture a flag da estação:</strong>
+          <span class="pci-tag">dica: está no código-fonte da página</span>
+        </label>
         <input id="flag1" type="text" placeholder="FLAG{...}" autocomplete="off" />
       </div>
 
@@ -458,25 +540,46 @@ document.getElementById("payment-form").addEventListener("submit", () => {
       <button class="secondary" onclick="toggleHint(1)">Solicitar pista</button>
 
       <div class="hint" id="hint1">
-        Pista: observe o evento monitorado pelo script. Ele lê os campos antes ou depois
-        que o formulário é enviado ao provedor de pagamento?
+        <div class="hint-section">
+          <span class="hint-label">💡 Pista conceitual</span>
+          <p class="hint-text">
+            O <strong>Req. 6.4.3</strong> do PCI DSS v4.0.1 exige que todos os scripts presentes em páginas
+            de pagamento sejam: (1) inventariados, (2) explicitamente autorizados pela organização e
+            (3) com integridade verificada. O <code>sdk.js</code> estava nessa lista? O que ele faz
+            com os dados antes do formulário chegar ao gateway legítimo?
+          </p>
+        </div>
+        <hr>
+        <div class="hint-section">
+          <span class="inspect-label">🔍 Onde encontrar a flag</span>
+          <p class="inspect-text">
+            Pressione <strong>Ctrl+U</strong> para abrir o código-fonte da página, ou use o
+            DevTools (F12) → aba <strong>Elements</strong>. Procure por um comentário HTML
+            (<code>&lt;!-- ... --&gt;</code>) próximo à evidência desta estação — ele contém
+            a referência ao Requisito violado e o token de evidência.
+          </p>
+        </div>
       </div>
 
       <div class="feedback" id="feedback1"></div>
     </section>
 
+    <!-- ══════════════════════════════════════════════
+         ESTAÇÃO 02 — SAD nos logs
+         Flag escondida: console.log no DevTools
+         ══════════════════════════════════════════════ -->
     <section class="station locked" id="station2">
       <div class="station-header">
         <div>
           <p class="station-number">Estação 02</p>
-          <h2>Dados perigosos nos logs</h2>
+          <h2>Dado proibido nos logs <span class="pci-tag">Req. 3.3.1</span></h2>
         </div>
         <span class="points">10 pontos</span>
       </div>
 
       <p>
-        Após a análise do checkout, a equipe encontrou registros técnicos de uma
-        transação. Identifique o dado que representa a violação mais crítica.
+        Após a análise do checkout, a equipe encontrou registros técnicos de uma transação
+        real. Um dado crítico aparece onde nunca deveria estar — identifique-o.
       </p>
 
       <div class="evidence">
@@ -492,15 +595,18 @@ authorization_id=AUTH-DEMO-9921</pre>
       </div>
 
       <div class="question">
-        <strong>Qual dado não pode ser armazenado após a autorização?</strong>
-        <label><input type="radio" name="s2" value="a"> Identificador do pedido.</label>
-        <label><input type="radio" name="s2" value="b"> Token de pagamento.</label>
-        <label><input type="radio" name="s2" value="c"> Código de segurança do cartão.</label>
-        <label><input type="radio" name="s2" value="d"> Código de autorização.</label>
+        <strong>Qual dado representa a violação mais crítica do PCI DSS neste log?</strong>
+        <label><input type="radio" name="s2" value="a"> O identificador do pedido (<code>order_id</code>).</label>
+        <label><input type="radio" name="s2" value="b"> O token de pagamento (<code>payment_token</code>).</label>
+        <label><input type="radio" name="s2" value="c"> O código de segurança do cartão (<code>security_code</code>).</label>
+        <label><input type="radio" name="s2" value="d"> O código de autorização (<code>authorization_id</code>).</label>
       </div>
 
       <div class="question">
-        <label for="flag2"><strong>Capture a flag da estação:</strong></label>
+        <label for="flag2">
+          <strong>Capture a flag da estação:</strong>
+          <span class="pci-tag">dica: verifique o Console do DevTools</span>
+        </label>
         <input id="flag2" type="text" placeholder="FLAG{...}" autocomplete="off" />
       </div>
 
@@ -508,49 +614,77 @@ authorization_id=AUTH-DEMO-9921</pre>
       <button class="secondary" onclick="toggleHint(2)">Solicitar pista</button>
 
       <div class="hint" id="hint2">
-        Pista: pense na diferença entre dados do titular do cartão e dados de autenticação
-        sensíveis. Qual deles nunca deve permanecer após a autorização?
+        <div class="hint-section">
+          <span class="hint-label">💡 Pista conceitual</span>
+          <p class="hint-text">
+            O PCI DSS separa dois tipos de dados: <strong>CHD (Cardholder Data)</strong> — como o PAN
+            mascarado — que podem ser armazenados com proteção adequada, e
+            <strong>SAD (Sensitive Authentication Data)</strong> — como CVV, CVC, PIN e dados do chip
+            — que <em>jamais</em> podem ser armazenados após a autorização, nem mesmo cifrados.
+            O <strong>Req. 3.3.1</strong> é categórico: após o processo de autorização, SAD deve ser
+            eliminado de forma irreversível.
+          </p>
+        </div>
+        <hr>
+        <div class="hint-section">
+          <span class="inspect-label">🔍 Onde encontrar a flag</span>
+          <p class="inspect-text">
+            Abra o DevTools (F12) → aba <strong>Console</strong>. O sistema de monitoramento de
+            conformidade da MegaStore registrou mensagens de auditoria quando a página foi carregada.
+            Procure por mensagens marcadas como <code>[EVIDENCE]</code> — elas contêm o token
+            de abertura do SAR (Security Incident Report).
+          </p>
+        </div>
       </div>
 
       <div class="feedback" id="feedback2"></div>
     </section>
 
+    <!-- ══════════════════════════════════════════════
+         ESTAÇÃO 03 — CDE sem segmentação
+         Flag escondida: atributo data-pci-flag em div oculto
+         ══════════════════════════════════════════════ -->
     <section class="station locked" id="station3">
       <div class="station-header">
         <div>
           <p class="station-number">Estação 03</p>
-          <h2>Rede sem fronteiras</h2>
+          <h2>CDE sem fronteiras <span class="pci-tag">Req. 1.3</span></h2>
         </div>
         <span class="points">10 pontos</span>
       </div>
 
       <p>
-        A investigação mostrou que um fornecedor externo conseguiu alcançar um sistema
-        ligado ao ambiente de pagamento a partir de uma rede não confiável.
+        A investigação revelou que um fornecedor externo conseguiu alcançar um componente
+        do ambiente de pagamento a partir de uma rede não confiável.
+        Entenda o que é o CDE e por que essa topologia é uma violação grave.
       </p>
 
       <div class="evidence">
-        <pre>TOPOLOGIA SIMPLIFICADA
+        <pre>TOPOLOGIA DA MEGASTORE — DIAGRAMA SIMPLIFICADO
 
-Wi-Fi Visitantes / Fornecedores
+Wi-Fi de Visitantes / Fornecedores (rede não confiável)
             |
+            | ← sem firewall, sem segmentação
             v
-Rede Corporativa ------------------> Banco ligado ao CDE
-                                      (ambiente de pagamento)
+Rede Corporativa ──────────────────────────► Banco de dados do CDE
+                                             (armazena dados de cartão)
 
-Regra observada:
-ALLOW origem=rede_visitantes destino=banco_cde porta=3306</pre>
+Regra de firewall identificada:
+  ALLOW  origem=rede_visitantes  destino=bd_cde  porta=3306  protocolo=TCP</pre>
       </div>
 
       <div class="question">
-        <strong>Qual é a falha principal?</strong>
-        <label><input type="radio" name="s3" value="a"> Falta de segmentação entre rede não confiável e ambiente de pagamento.</label>
-        <label><input type="radio" name="s3" value="b"> O emissor recusou a compra.</label>
-        <label><input type="radio" name="s3" value="c"> O cliente errou o código de segurança.</label>
+        <strong>Qual é a falha principal identificada nessa topologia?</strong>
+        <label><input type="radio" name="s3" value="a"> Ausência de segmentação entre rede não confiável e o CDE (Cardholder Data Environment).</label>
+        <label><input type="radio" name="s3" value="b"> O banco emissor recusou a transação.</label>
+        <label><input type="radio" name="s3" value="c"> O cliente digitou o código de segurança incorretamente.</label>
       </div>
 
       <div class="question">
-        <label for="flag3"><strong>Capture a flag da estação:</strong></label>
+        <label for="flag3">
+          <strong>Capture a flag da estação:</strong>
+          <span class="pci-tag">dica: inspecione os elementos ocultos da página</span>
+        </label>
         <input id="flag3" type="text" placeholder="FLAG{...}" autocomplete="off" />
       </div>
 
@@ -558,36 +692,61 @@ ALLOW origem=rede_visitantes destino=banco_cde porta=3306</pre>
       <button class="secondary" onclick="toggleHint(3)">Solicitar pista</button>
 
       <div class="hint" id="hint3">
-        Pista: o CDE não deve ser acessível por uma rede de visitantes. Que barreira
-        deveria separar esses ambientes?
+        <div class="hint-section">
+          <span class="hint-label">💡 Pista conceitual</span>
+          <p class="hint-text">
+            O <strong>CDE (Cardholder Data Environment)</strong> é o conjunto de pessoas, processos e
+            tecnologias que armazenam, processam ou transmitem dados de titulares de cartão.
+            O <strong>Req. 1.3</strong> exige que o tráfego de redes não confiáveis seja negado por padrão
+            e que firewalls ou controles equivalentes isolem o CDE. Segmentar a rede também
+            <em>reduz o escopo</em> da avaliação PCI DSS — um benefício direto para a organização.
+          </p>
+        </div>
+        <hr>
+        <div class="hint-section">
+          <span class="inspect-label">🔍 Onde encontrar a flag</span>
+          <p class="inspect-text">
+            Abra o DevTools (F12) → aba <strong>Elements</strong>. Use <strong>Ctrl+F</strong> no painel
+            de elementos e busque por <code>data-pci-flag</code>. Você encontrará um elemento oculto
+            que o sistema de auditoria inseriu como marcador de evidência — leia o valor do atributo.
+          </p>
+        </div>
       </div>
 
       <div class="feedback" id="feedback3"></div>
     </section>
 
+    <!-- ══════════════════════════════════════════════
+         ESTAÇÃO 04 — Resposta a incidentes
+         Flag escondida: <meta> tag no <head> da página
+         ══════════════════════════════════════════════ -->
     <section class="station locked" id="station4">
       <div class="station-header">
         <div>
           <p class="station-number">Estação 04</p>
-          <h2>Contenção e evidências</h2>
+          <h2>Acionando o plano de resposta <span class="pci-tag">Req. 12.10</span></h2>
         </div>
         <span class="points">10 pontos</span>
       </div>
 
       <p>
-        A equipe confirmou uma possível exposição. Agora, a prioridade é conter o risco
-        sem destruir evidências necessárias para a investigação e auditoria.
+        A equipe confirmou uma possível exposição de dados de cartão. Agora, a prioridade
+        é agir de acordo com o <strong>Req. 12.10</strong>, que exige um Plano de Resposta a
+        Incidentes documentado, testado e imediatamente acionável. Qual é a primeira medida correta?
       </p>
 
       <div class="question">
-        <strong>Qual ação deve ocorrer primeiro?</strong>
-        <label><input type="radio" name="s4" value="a"> Apagar os logs para evitar que mais pessoas os vejam.</label>
-        <label><input type="radio" name="s4" value="b"> Ignorar o alerta até ter certeza absoluta de todos os detalhes.</label>
-        <label><input type="radio" name="s4" value="c"> Conter a ameaça, preservar evidências e acionar a resposta a incidentes.</label>
+        <strong>Qual ação deve ocorrer primeiro ao confirmar um possível vazamento?</strong>
+        <label><input type="radio" name="s4" value="a"> Apagar os logs para evitar que mais pessoas vejam os dados expostos.</label>
+        <label><input type="radio" name="s4" value="b"> Aguardar até ter certeza absoluta de todos os detalhes antes de agir.</label>
+        <label><input type="radio" name="s4" value="c"> Conter a ameaça, preservar as evidências e acionar o Plano de Resposta a Incidentes.</label>
       </div>
 
       <div class="question">
-        <label for="flag4"><strong>Capture a flag final:</strong></label>
+        <label for="flag4">
+          <strong>Capture a flag final:</strong>
+          <span class="pci-tag">dica: verifique as metatags no &lt;head&gt; da página</span>
+        </label>
         <input id="flag4" type="text" placeholder="FLAG{...}" autocomplete="off" />
       </div>
 
@@ -595,82 +754,164 @@ ALLOW origem=rede_visitantes destino=banco_cde porta=3306</pre>
       <button class="secondary" onclick="toggleHint(4)">Solicitar pista</button>
 
       <div class="hint" id="hint4">
-        Pista: em um incidente, apagar evidências prejudica a análise. A primeira etapa
-        combina redução do impacto com preservação de informações.
+        <div class="hint-section">
+          <span class="hint-label">💡 Pista conceitual</span>
+          <p class="hint-text">
+            O <strong>Req. 12.10.1</strong> exige que a organização mantenha e implemente um Plano de
+            Resposta a Incidentes, testado pelo menos uma vez por ano. A ordem importa:
+            conter primeiro (isolar o sistema comprometido) + preservar evidências (não apagar logs)
+            + notificar (bandeiras e adquirente têm prazos contratuais de comunicação).
+            Apagar evidências prejudica a investigação forense e pode gerar sanções adicionais.
+          </p>
+        </div>
+        <hr>
+        <div class="hint-section">
+          <span class="inspect-label">🔍 Onde encontrar a flag</span>
+          <p class="inspect-text">
+            O sistema de auditoria registrou o token de acionamento do incidente como uma
+            <strong>metatag</strong> no <code>&lt;head&gt;</code> da página. Abra o DevTools (F12) →
+            aba <strong>Elements</strong> → expanda a tag <code>&lt;head&gt;</code> e procure por
+            <code>&lt;meta name="pci-audit-incident-ref"&gt;</code>. O valor do atributo
+            <code>content</code> é a flag.
+          </p>
+        </div>
       </div>
 
       <div class="feedback" id="feedback4"></div>
     </section>
 
+    <!-- ══════════════════════════════════════════════
+         CARD FINAL — Plano de defesa
+         ══════════════════════════════════════════════ -->
     <section class="final-card" id="finalCard">
       <p class="eyebrow">Missão complementar</p>
       <h2>Plano de defesa da MegaStore</h2>
       <p>
-        Escolham <strong>três controles prioritários</strong>. Depois, descrevam qual
-        risco cada controle reduz, em que ponto do fluxo ele atua e qual evidência
-        demonstraria seu funcionamento.
+        Escolham <strong>três controles prioritários</strong>. Para cada um, descrevam:
+        qual risco ele reduz, em que ponto do fluxo ele atua e qual evidência um auditor QSA
+        solicitaria para verificar sua aplicação.
       </p>
 
       <div class="control-list">
-        <label><input type="checkbox" name="controls"> Tokenização ou campos hospedados pelo provedor</label>
-        <label><input type="checkbox" name="controls"> MFA para acessos administrativos</label>
-        <label><input type="checkbox" name="controls"> Contas individuais e revisão de acessos</label>
-        <label><input type="checkbox" name="controls"> Inventário e aprovação de scripts</label>
-        <label><input type="checkbox" name="controls"> Monitoramento de integridade do checkout</label>
-        <label><input type="checkbox" name="controls"> Segmentação de rede</label>
-        <label><input type="checkbox" name="controls"> Mascaramento e proteção de logs</label>
-        <label><input type="checkbox" name="controls"> Gestão de acesso de fornecedores</label>
-        <label><input type="checkbox" name="controls"> Cofre e rotação de segredos</label>
-        <label><input type="checkbox" name="controls"> Processo de resposta a incidentes</label>
+        <label><input type="checkbox" name="controls"> Tokenização ou campos hospedados (iFrame) pelo provedor</label>
+        <label><input type="checkbox" name="controls"> MFA para todos os acessos administrativos ao CDE</label>
+        <label><input type="checkbox" name="controls"> Contas individuais e revisão periódica de acessos</label>
+        <label><input type="checkbox" name="controls"> Inventário e aprovação formal de scripts de pagamento (Req. 6.4.3)</label>
+        <label><input type="checkbox" name="controls"> Monitoramento de integridade do checkout em tempo real</label>
+        <label><input type="checkbox" name="controls"> Segmentação de rede — isolamento do CDE (Req. 1.3)</label>
+        <label><input type="checkbox" name="controls"> Mascaramento de PAN e eliminação de SAD nos logs (Req. 3.3.1)</label>
+        <label><input type="checkbox" name="controls"> Gestão de acesso de fornecedores terceiros</label>
+        <label><input type="checkbox" name="controls"> Cofre de segredos e rotação de credenciais</label>
+        <label><input type="checkbox" name="controls"> Plano de Resposta a Incidentes documentado e testado (Req. 12.10)</label>
       </div>
 
       <label for="defensePlan"><strong>Justificativa do grupo:</strong></label>
-      <textarea id="defensePlan" placeholder="Controle 1 → risco reduzido → ponto do fluxo → evidência.
-Controle 2 → risco reduzido → ponto do fluxo → evidência.
-Controle 3 → risco reduzido → ponto do fluxo → evidência."></textarea>
+      <textarea id="defensePlan" placeholder="Controle 1 → risco reduzido → ponto do fluxo → evidência que o auditor solicitaria.
+Controle 2 → risco reduzido → ponto do fluxo → evidência que o auditor solicitaria.
+Controle 3 → risco reduzido → ponto do fluxo → evidência que o auditor solicitaria."></textarea>
 
       <button onclick="submitFinalPlan()">Registrar plano de defesa</button>
       <div class="feedback" id="finalFeedback"></div>
 
       <div class="certificate" id="certificate">
-        <h2>✓ Missão concluída</h2>
+        <h2>✓ Investigação concluída — MegaStore protegida</h2>
         <p>
-          Sua equipe concluiu a investigação da MegaStore com
-          <strong><span id="finalScore">40</span>/40 pontos</strong>.
+          Sua equipe finalizou a investigação com
+          <strong><span id="finalScore">40</span>/40 pontos</strong> e identificou:
         </p>
+        <ul>
+          <li><strong>Req. 6.4.3</strong> — Scripts de página de pagamento não autorizados</li>
+          <li><strong>Req. 3.3.1</strong> — SAD (CVV) armazenado após autorização</li>
+          <li><strong>Req. 1.3</strong> — CDE acessível por rede não confiável</li>
+          <li><strong>Req. 12.10</strong> — Plano de Resposta a Incidentes acionado</li>
+        </ul>
         <p>
-          Lembrete-chave: <strong>tokenização pode reduzir exposição e escopo, mas não
-          elimina automaticamente os riscos do checkout ou as responsabilidades de segurança.</strong>
+          Lembrete-chave: <strong>tokenização reduz o escopo e a exposição, mas não elimina
+          as obrigações de segurança do Req. 6 sobre scripts nem os requisitos de rede do Req. 1.</strong>
         </p>
         <p class="small">
-          Próximo passo em sala: apresentem, em 60 segundos, a principal falha encontrada,
-          o controle prioritário e a evidência que um auditor deveria solicitar.
+          Próximo passo: apresentem em 60 segundos — a falha mais crítica encontrada,
+          o Requisito PCI violado, o controle que vocês priorizariam e a evidência que um auditor deveria solicitar.
         </p>
       </div>
     </section>
+
   </main>
 
+  <!-- Elemento oculto de auditoria — Estação 03 -->
+  <div id="cde-boundary-audit"
+       style="display:none"
+       aria-hidden="true"
+       data-pci-control="Req. 1.3 — Proibir tráfego de redes não confiáveis ao CDE"
+       data-pci-environment="CDE — Cardholder Data Environment"
+       data-pci-finding="Rede de visitantes com acesso direto à porta 3306 do banco de dados do CDE"
+       data-pci-flag="FLAG{CDE_NETWORK_SEGMENTATION_FAILURE}">
+  </div>
+
   <script>
+    // ─────────────────────────────────────────────────────────────────────
+    // [PCI-AUDIT] Sistema de Monitoramento de Conformidade — MegaStore Inc.
+    // Logs gerados automaticamente durante o carregamento da página
+    // ─────────────────────────────────────────────────────────────────────
+    console.group(
+      "%c[PCI-AUDIT] Sistema de Monitoramento de Conformidade — MegaStore",
+      "color: #38d9e6; font-weight: bold; font-size: 13px;"
+    );
+    console.log(
+      "%c[INFO]%c    PCI DSS v4.0.1 Compliance Monitor inicializado",
+      "color:#52d273;font-weight:bold", "color:#c9e7ff"
+    );
+    console.log(
+      "%c[INFO]%c    Escaneando logs de aplicação — período: 2025-03-01 a 2025-03-15",
+      "color:#52d273;font-weight:bold", "color:#c9e7ff"
+    );
+    console.log(
+      "%c[INFO]%c    Analisando transação: order_id=MS-48291 | status=APPROVED",
+      "color:#52d273;font-weight:bold", "color:#c9e7ff"
+    );
+    console.warn(
+      "%c[VIOLATION]%c Sensitive Authentication Data (SAD) detectado em registro de debug pós-autorização",
+      "color:#ffd166;font-weight:bold", "color:#ffe8a7"
+    );
+    console.warn(
+      "%c[VIOLATION]%c Campo 'security_code=123' presente no log da transação MS-48291 após status=APPROVED",
+      "color:#ffd166;font-weight:bold", "color:#ffe8a7"
+    );
+    console.error(
+      "%c[CRITICAL]%c Req. 3.3.1 — SAD não pode ser armazenado/registrado após autorização, nem mesmo cifrado",
+      "color:#ff6b6b;font-weight:bold", "color:#ffd1d1"
+    );
+    console.log(
+      "%c[EVIDENCE]%c Token de evidência para abertura do SAR: FLAG{SAD_NEVER_STORED_POST_AUTH}",
+      "color:#38d9e6;font-weight:bold", "color:#38d9e6;font-weight:bold"
+    );
+    console.log(
+      "%c[REF]%c    PCI DSS v4.0.1 | Req. 3.3.1 | Categoria: Sensitive Authentication Data (SAD)",
+      "color:#52d273;font-weight:bold", "color:#c9e7ff"
+    );
+    console.groupEnd();
+
+    // ─── Configuração das estações ───────────────────────────────────────
     const stations = {
       1: {
         answer: "b",
-        flag: "FLAG{CHECKOUT_SKIMMING_DETECTED}",
-        success: "Flag capturada. O script externo lê os campos do checkout antes do envio ao fluxo legítimo de pagamento."
+        flag: "FLAG{REQ6_PAYMENT_PAGE_SCRIPTS}",
+        success: "✓ Flag capturada! O script sdk.js — ausente do inventário da MegaStore — lia os campos do formulário antes do envio ao gateway legítimo. O PCI DSS v4.0.1 Req. 6.4.3 exige que todos os scripts de páginas de pagamento sejam inventariados, explicitamente autorizados e com integridade verificável."
       },
       2: {
         answer: "c",
-        flag: "FLAG{SAD_FOUND_IN_LOGS}",
-        success: "Flag capturada. O código de segurança é dado de autenticação sensível e não deve ser retido após a autorização."
+        flag: "FLAG{SAD_NEVER_STORED_POST_AUTH}",
+        success: "✓ Flag capturada! O security_code (CVV/CVC) é um Dado de Autenticação Sensível — SAD. O Req. 3.3.1 proíbe seu armazenamento após a autorização, mesmo cifrado. Sua presença em qualquer log ou banco de dados já configura uma violação do PCI DSS."
       },
       3: {
         answer: "a",
-        flag: "FLAG{CDE_NETWORK_BOUNDARY_FAILED}",
-        success: "Flag capturada. Uma rede de visitantes ou fornecedores não deve alcançar diretamente componentes ligados ao CDE."
+        flag: "FLAG{CDE_NETWORK_SEGMENTATION_FAILURE}",
+        success: "✓ Flag capturada! A rede de visitantes alcançando diretamente o banco de dados do CDE (Cardholder Data Environment) viola o Req. 1.3. Segmentação adequada reduz o escopo da avaliação PCI DSS e limita o raio de impacto de um eventual comprometimento."
       },
       4: {
         answer: "c",
-        flag: "FLAG{CONTAINMENT_AND_EVIDENCE_FIRST}",
-        success: "Flag capturada. Ameaça contida e evidências preservadas: investigação concluída."
+        flag: "FLAG{REQ12_INCIDENT_RESPONSE_ACTIVATED}",
+        success: "✓ Investigação concluída! O Req. 12.10.1 exige um Plano de Resposta a Incidentes documentado e testado anualmente. Conter a ameaça e preservar evidências são os primeiros passos — apagá-las compromete a análise forense e pode atrasar a notificação obrigatória às bandeiras e ao adquirente."
       }
     };
 
@@ -688,9 +929,7 @@ Controle 3 → risco reduzido → ponto do fluxo → evidência."></textarea>
       const feedback = document.getElementById(`feedback${number}`);
       const station = document.getElementById(`station${number}`);
 
-      if (station.classList.contains("completed")) {
-        return;
-      }
+      if (station.classList.contains("completed")) return;
 
       if (!selected) {
         showFeedback(feedback, "error", "Escolham uma resposta antes de validar.");
@@ -698,12 +937,12 @@ Controle 3 → risco reduzido → ponto do fluxo → evidência."></textarea>
       }
 
       if (selected.value !== config.answer) {
-        showFeedback(feedback, "error", "Resposta incorreta. Releiam a evidência e usem a pista, se necessário.");
+        showFeedback(feedback, "error", "Resposta incorreta. Releiam a evidência, discutam com o grupo e usem a pista conceitual se necessário.");
         return;
       }
 
       if (normalize(flagInput.value) !== config.flag) {
-        showFeedback(feedback, "error", "A análise está no caminho certo, mas a flag não foi aceita. Confiram a estrutura: FLAG{...}");
+        showFeedback(feedback, "error", "A análise está correta, mas a flag não foi aceita. Usem a pista de inspeção para localizar o token exato. Confiram a estrutura: FLAG{...}");
         return;
       }
 
@@ -746,24 +985,16 @@ Controle 3 → risco reduzido → ponto do fluxo → evidência."></textarea>
       }
 
       if (plan.length < 120) {
-        showFeedback(
-          feedback,
-          "error",
-          "Detalhem melhor o plano. Explique risco, ponto do fluxo e evidência para cada controle."
-        );
+        showFeedback(feedback, "error", "Detalhem mais o plano. Para cada controle: qual risco ele reduz, onde no fluxo ele atua e que evidência um auditor solicitaria.");
         return;
       }
 
-      showFeedback(
-        feedback,
-        "success",
-        "Plano registrado. Preparem uma apresentação de 60 segundos para defender as prioridades escolhidas."
-      );
-
+      showFeedback(feedback, "success", "Plano registrado. Preparem uma apresentação de 60 segundos para defender as prioridades escolhidas ao grupo.");
       document.getElementById("finalScore").textContent = score;
       document.getElementById("certificate").classList.add("visible");
       document.getElementById("certificate").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   </script>
+
 </body>
 </html>
